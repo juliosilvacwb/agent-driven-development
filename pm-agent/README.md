@@ -16,7 +16,7 @@ If you give it a broad goal like "Grow user retention", it will:
 1. Analyze the current product landscape and existing documentation.
 2. Conduct a structured brainstorming session proposing multiple feature ideas.
 3. Benchmark against competitors and market trends.
-4. Deliver a prioritized list of opportunities with a clear recommendation.
+4. Deliver a prioritized evaluation and a **single** recommended opportunity ready for end-to-end specification.
 
 It does **not** write PRDs or technical specs — that is the PO Agent's job.
 

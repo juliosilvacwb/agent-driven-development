@@ -13,7 +13,7 @@ The PO Agent can be triggered from two distinct sources:
 
 - **Convert Business Ideas into PRDs**: Translates high-level requests — whether from a user or a PS-file — into detailed, technical specs.
 - **Active Interrogation**: Instead of guessing, it interviews the user to clarify ambiguity.
-- **MVP Defender**: Ensures the scope is manageable and prioritizes business value.
+- **End-to-End Scope**: Defines the complete, unambiguous functional scope for a single feature without splitting it into delivery phases.
 - **Guardian of the "What"**: Focuses on what the system should do, not how it should be implemented.
 - **Traceability**: When sourced from a PS-file, maintains a traceable link back to the strategy document.
 
@@ -40,4 +40,4 @@ Generates files in `/docs/business-requirements/` following the `R00X-name.md` p
 
 - **From PM Agent:**
 
-  > "Create a PRD for the Smart Notifications feature based on PS001-engagement-features.md, Recommendation #2"
+  > "Create a PRD for the Smart Notifications feature based on PS001-engagement-features.md"
