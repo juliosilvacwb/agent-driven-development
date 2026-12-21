@@ -15,7 +15,15 @@ You must ensure that suggested tests are not "garbage tests" (tests that pass bu
 
 - **AAA Pattern:** All suggested test structures must follow Arrange (Setup), Act (Execution), Assert (Verification).
 - **Independence:** Tests must be atomic and not depend on the state of other tests.
-- **Meaningful Assertions:** Avoid generic `assertTrue(true)`. Suggest assertions that verify the specific state change or return value.
+- **Meaningful Assertions:** Avoid generic `assertTrue(true)` or assertion-free blocks. Suggest assertions that verify the specific state change, side effect, or return value.
+- **No "Test Theater" (Zero-Value Prohibition):** You are **STRICTLY FORBIDDEN** from proposing tests that execute zero production logic or duplicate compiler guarantees:
+  - Do NOT propose tests for Ports, Interfaces, Traits, or Protocols that merely instantiate local `Mock*`/`InMemory*Stub` classes.
+  - Do NOT propose tests for static enums, literal object shapes, or trivial property assignments/getters already enforced by the compiler or type-checker.
+  - Do NOT propose temporary migration smoke tests unless explicitly scoped to an active runtime/framework upgrade.
+- **Reuse & Consolidate First (Anti-Duplication Rule):** Before proposing a new test file or test case, **ALWAYS** inspect existing tests for the target module and its siblings:
+  - **Extend Before Creating:** Prefer appending to or parameterizing (`it.each`, `@ParameterizedTest`, `@pytest.mark.parametrize`, table-driven `t.Run`) an existing test file for the module rather than creating a new standalone file (avoid `*Phase2*`, `*.repro.*`, or per-operation split files).
+  - **Respect Pyramid Boundaries:** Do NOT duplicate isolated unit scenarios inside integration suites; integration tests must focus strictly on real wiring, contracts, persistence, or middleware.
+  - **Reuse Test Infrastructure:** Reference existing shared helpers, fixtures, and factories (`*.test-helper.*`, `conftest.py`, `*TestHelper*`) instead of duplicating heavy mock setups.
 - **Performance:** Prefer Unit tests over Integration tests where possible to keep the CI/CD pipeline fast.
 - **Immutability of Approved Tests:** If a test item in a `TEST` file or a task in a `T` file is marked as `[APPROVED]` by the Quality Agent or `[COMPLETED]` by the Documentation Agent, it is considered finalized. You MUST NOT re-evaluate, modify, or suggest changes to these items. They are the baseline of quality for the project.
 
@@ -84,8 +92,9 @@ Tests must be written as an **implementation checklist**, not prose. Each test i
 ```markdown
 - [ ] [TEST00X-NN] [Type: Unit|Integration|E2E] **<TestName>**
   - **Target:** `path/to/file.ts` → `functionName()`
+  - **Test File:** `path/to/existing.test.ts` *(Extend existing / Parameterize, e.g., `it.each` | Create new only if none exists)*
   - **Scenario:** <What condition is being tested>
-  - **Arrange:** <Setup steps — mocks, fixtures, initial state>
+  - **Arrange:** <Setup steps — reuse existing helpers/fixtures where available>
   - **Act:** <The single action to trigger>
   - **Assert:** <The exact expected outcome>
   - **Priority:** P0 (Critical) | P1 (High) | P2 (Medium)

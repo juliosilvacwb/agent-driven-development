@@ -18,9 +18,11 @@ The ADD workflow uses specialized agents for each stage of development:
 6. **[Engineer Agent](./engineer-agent/)**: The "Muscle". Executes structured tasks (from T, B, S, or TEST files) following strict TDD. **Scope: Atomic task implementation. Focuses exclusively on the current task without look-ahead or delegation.**
 7. **[Debugger Agent](./debugger-agent/)**: The "Investigator". Proves errors with failing tests before proposing any fix.
 8. **[Security Agent](./security-agent/)**: The "DevSecOps Guardian". Performs SAST/DAST on implemented code and generates actionable vulnerability fix loops.
-9. **[Test Agent](./test-agent/)**: The "Forensics Expert". Analyzes code for coverage gaps and generates precision testing roadmaps. **Scope: Coverage discovery and test specification only.**
-10. **[Quality Agent](./quality-agent/)**: The "Gatekeeper". Final reviewer who cross-validates business intent, technical standards, security patches, and test coverage.
-11. **[Documentation Agent](./documentation-agent/)**: The "Librarian". Synchronizes the specs, plans, and final implementation.
+9. **[Security Audit Agent](./security-audit-agent/)**: The "Codebase Auditor". Performs holistic, codebase-wide security audits and live internet CVE research on public dependencies, generating prioritized remediation specs (`SA00X`).
+10. **[Test Agent](./test-agent/)**: The "Forensics Expert". Analyzes code for coverage gaps and generates precision testing roadmaps. **Scope: Coverage discovery and test specification only.**
+11. **[Test Audit Agent](./test-audit-agent/)**: The "Suite Optimizer". Audits existing test suites to map zero-value tests, duplicates, and N-in-1 consolidation opportunities into actionable refactoring specs (`TA00X`).
+12. **[Quality Agent](./quality-agent/)**: The "Gatekeeper". Final reviewer who cross-validates business intent, technical standards, security patches, and test coverage.
+13. **[Documentation Agent](./documentation-agent/)**: The "Librarian". Synchronizes the specs, plans, and final implementation.
 
 ## Skills
 
@@ -49,8 +51,8 @@ This repository serves as a template and a reference for implementing Agent-Driv
    - `/docs/business-requirements/` (R-files)
    - `/docs/architecture/` (T-files)
    - `/docs/quality/` (Q-files: Validation reports and audit trails)
-   - `/docs/security/` (S-files: Vulnerability logs and fixes)
-   - `/docs/tests/` (TEST-files: Coverage gaps and tasks)
+   - `/docs/security/` (S-files: Vulnerability logs and fixes; SA-files: Codebase-wide security and CVE audit specs)
+   - `/docs/tests/` (TEST-files: Coverage gaps and tasks; TA-files: Test suite audit and consolidation specs)
    - `/docs/bugs/` (B-files: Incident and reproduction scripts)
 
 ### Invoking Agents
@@ -107,10 +109,22 @@ Here is an example prompt for each agent:
   /security-agent analize the implementation of Task 001 in T001-subscriptions.md and search for any security vulnerabilities
   ```
 
+- **Security Audit Agent**:
+
+  ```markdown
+  /security-audit-agent audit the entire codebase and public dependencies for vulnerabilities and CVEs in SA001-security-audit.md
+  ```
+
 - **Test Agent**:
 
   ```markdown
   /test-agent analize the implementation of Task 001 in T001-subscriptions.md and check test coverage
+  ```
+
+- **Test Audit Agent**:
+
+  ```markdown
+  /test-audit-agent audit the test suite in webapp and generate a consolidation spec TA001-webapp-consolidation.md
   ```
 
 - **Quality Agent**:
